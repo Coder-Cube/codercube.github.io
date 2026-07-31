@@ -99,6 +99,14 @@ mediaQuery.addEventListener('change', updateTheme);
     background: black;
     display:block;
   }
+  .slider-video {
+    min-width: 100%;
+    max-height: 360px;
+    width: 100%;
+    object-fit: contain;
+    background: black;
+    display: block;
+}
   .slider-btn {
     position:absolute; top:50%; transform:translateY(-50%);
     background: var(--glass-bg); backdrop-filter:blur(12px);
@@ -213,6 +221,12 @@ const BLOG_POSTS = [
     body: "Yet again, I have rewritten GI. I found the probe based system was a decent proof of concept, but not a good product to ship. In small demos with low numbers of probes (16^3 to 32^3), such as the cornell box scene I use for demos, it provided the following: \n\n\t\t • Very good visual quality \n\t\t • Efficient performance-wise on old hardware \n\t\t • Smooth across surfaces, with little to <b>no visible noise</b> \n\n But in larger scenes (64^3 or more probes), it brought: \n\n\t\t • Exploding RAM usage <b>(1-2GB)</b> \n\t\t • Ridiculous amounts of steps for GI (4-8 <i><b>million</b></i>) \n\t\t • 20-30fps on a <i><b>5070 Ti</b></i> \n\n So I made the <i>(hopefully)</i> final rewrite. The new global illumination system is <b>fully path traced</b>, rather than the blend of probes and single-bounce bleeding I made before. \n\n The new system has: \n\n\t\t • Reduced noise due to temporal reprojection \n\t\t • Consistent preformance no matter where you are in the world \n\t\t • <b>100% quality</b> for less than of <b><i>10%</i> the memory</b> \n\n Honestly, the reprojection <i>could</i> use some work, but that's for a later date. \n\n Images of the new system are attached in the following order: \n\n\t\t • The new GI <b>with</b> reprojection \n\t\t • The new GI <b>without</b> reprojection \n\t\t • No GI at all",
     images: ["uploads/5-1.png", "uploads/5-2.png", "uploads/5-3.png"]
   },
+  {
+    date: "7/30/26",
+    title: "Improved performance and GI denoising",
+    body: "While the new path-traced Global Illumination (GI) looked pretty awesome, it came with a totally brutal performance cost. Framerates went from a blazing <b>1550-1600 FPS</b> straight down to <b>450-525 FPS</b>.\n\n This heavy performance drop was mostly caused by two things:\n\n\t\t • High Sample Count: The engine was pushing a <b>6-spp</b> path tracing workload.\n\t\t • Memory Bandwidth Bottleneck: The system had to pile up massive amounts of lighting data and read through it like <b>6-8 times</b> per frame.\n\n So I wanted to keep great GI quality without tanking my speed, meaning I had to dig deep into the engine core to optimize files I hadn't even touched in almost <i>four months</i>. Just to test the baseline, turning GI completely off made performance jump from <b>1600 FPS</b> all the way to <b>2200 FPS</b> on my <i><b>RTX 5070 Ti</b></i>.\n\n By bringing back a reliable denoiser from my original GI build from <i>three months ago</i>, I managed to drop the workload to a much more chill <b>3-spp</b> while keeping things looking smooth and clean.\n\n Right now, with this optimized setup, GI sits comfortably at a solid <b>900 FPS</b>. But honestly, it's still a work in progress, and I'll probably push some updates soon to get that back up to my old <b>1600 FPS</b> baseline. \n\n Below is a video demonstrating the new GI.",
+    images: ["uploads/6-1.mp4"]
+  },
 ];
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -241,7 +255,13 @@ function parseBody(text) {
 
 function buildSlider(images, cardIndex) {
   if (!images || images.length === 0) return '';
-  let imgs = images.map(src => `<img class="slider-img" src="${src}" alt="Post image" />`).join('');
+  let imgs = images.map(src => {
+    const lower = src.toLowerCase();
+    if(lower.endsWith('.mp4')){
+      return `<video class="slider-video" controls playsinline preload="metadata"><source src="${src}" type="video/mp4">Your browser does not support HTML5 video.</video>`;
+    }
+    return `<img class="slider-img" src="${src}" alt="Post media" loading="lazy" />`;
+  }).join('');
   let dots = images.map((_,i) => `<div class="slider-dot${i===0?' active':''}" data-index="${i}"></div>`).join('');
   let prevBtn = images.length > 1 ? `<button class="slider-btn slider-prev" data-card="${cardIndex}">&#8249;</button>` : '';
   let nextBtn = images.length > 1 ? `<button class="slider-btn slider-next" data-card="${cardIndex}">&#8250;</button>` : '';
@@ -291,6 +311,7 @@ function renderPosts() {
     let current = 0;
 
     function goTo(n) {
+      track.querySelectorAll('video').forEach(v=>v.pause());
       current = (n + count) % count;
       track.style.transform = `translateX(-${current * 100}%)`;
       if (dotsEl) {
