@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Coder Cube - Blog</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="site.css" />
-<link rel="icon" href="uploads/cube.png" />
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coder Cube - Blog</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="icon" href="uploads/cube.png" />
 
-<script>
+    <script>
 const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
 function updateTheme() {
   if (mediaQuery.matches) {
@@ -21,7 +23,7 @@ updateTheme();
 mediaQuery.addEventListener('change', updateTheme);
 </script>
 
-<style>
+    <style>
   .blog-hero {
     padding: 10rem 3rem 4rem;
     text-align: center; z-index: 1; position: relative;
@@ -138,44 +140,46 @@ mediaQuery.addEventListener('change', updateTheme);
     color:var(--dim); font-family:var(--font-mono); font-size:0.85rem;
   }
 </style>
-</head>
-<body>
+  </head>
+  <body>
 
-<canvas id="canvas-bg"></canvas>
+    <canvas id="canvas-bg"></canvas>
 
-<nav>
-  <a href="index.html" class="nav-logo">Coder Cube</a>
-  <div class="nav-right">
-    <svg class="ham hamRotate ham1" viewBox="0 0 100 100" width="30" onclick="document.querySelector('nav').classList.toggle('mobile-open'); this.classList.toggle('active')">
-      <path
+    <nav>
+      <a href="index.html" class="nav-logo">Coder Cube</a>
+      <div class="nav-right">
+        <svg class="ham hamRotate ham1" viewBox="0 0 100 100" width="30"
+          onclick="document.querySelector('nav').classList.toggle('mobile-open'); this.classList.toggle('active')">
+          <path
             class="line top"
             d="m 30,33 h 40 c 0,0 9.044436,-0.654587 9.044436,-8.508902 0,-7.854315 -8.024349,-11.958003 -14.89975,-10.85914 -6.875401,1.098863 -13.637059,4.171617 -13.637059,16.368042 v 40" />
-      <path
+          <path
             class="line middle"
             d="m 30,50 h 40" />
-      <path
+          <path
             class="line bottom"
             d="m 30,67 h 40 c 12.796276,0 15.357889,-11.717785 15.357889,-26.851538 0,-15.133752 -4.786586,-27.274118 -16.667516,-27.274118 -11.88093,0 -18.499247,6.994427 -18.435284,17.125656 l 0.252538,40" />
-    </svg>
-    <ul class="nav-links">
-      <li><a href="index.html">Home</a></li>
-      <li><a href="blog.html" class="active">Blog</a></li>
-      <li><a href="contact.html">Contact</a></li>
-    </ul>
-  </div>
-</nav>
+        </svg>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </nav>
 
-<div class="blog-hero reveal">
-  <p class="section-eyebrow">Devlog</p>
-  <h1>Blog</h1>
-  <p>Updates, thoughts, and technical deep-dives on Helion Engine and VR development.</p>
-</div>
+    <div class="blog-hero reveal">
+      <p class="section-eyebrow">Devlog</p>
+      <h1>Blog</h1>
+      <p>Updates, thoughts, and technical deep-dives on Helion Engine and VR
+        development.</p>
+    </div>
 
-<div id="posts-container"></div>
+    <div id="posts-container"></div>
 
-<footer>Coder Cube &nbsp;·&nbsp; Helion Engine &nbsp;·&nbsp; © 2026</footer>
+    <footer>Coder Cube &nbsp;·&nbsp; Helion Engine &nbsp;·&nbsp; © 2026</footer>
 
-<script>
+    <script>
 /* ═══════════════════════════════════════════════════════════
    BLOG POSTS
    Fields:
@@ -227,6 +231,13 @@ const BLOG_POSTS = [
     body: "While the new path-traced Global Illumination (GI) looked pretty awesome, it came with a totally brutal performance cost. Framerates went from a blazing <b>1550-1600 FPS</b> straight down to <b>450-525 FPS</b>.\n\n This heavy performance drop was mostly caused by two things:\n\n\t\t • High Sample Count: The engine was pushing a <b>6-spp</b> path tracing workload.\n\t\t • Memory Bandwidth Bottleneck: The system had to pile up massive amounts of lighting data and read through it like <b>6-8 times</b> per frame.\n\n So I wanted to keep great GI quality without tanking my speed, meaning I had to dig deep into the engine core to optimize files I hadn't even touched in almost <i>four months</i>. Just to test the baseline, turning GI completely off made performance jump from <b>1600 FPS</b> all the way to <b>2200 FPS</b> on my <i><b>RTX 5070 Ti</b></i>.\n\n By bringing back a reliable denoiser from my original GI build from <i>three months ago</i>, I managed to drop the workload to a much more chill <b>3-spp</b> while keeping things looking smooth and clean.\n\n Right now, with this optimized setup, GI sits comfortably at a solid <b>900 FPS</b>. But honestly, it's still a work in progress, and I'll probably push some updates soon to get that back up to my old <b>1600 FPS</b> baseline. \n\n Below is a video demonstrating the new GI.",
     images: ["uploads/6-1.mp4"]
   },
+  {
+    date: "10/3/26",
+    title: "Dynamic Objects, Editor UI, and Optimization",
+    body: "Since my last post over <b>2 MONTHS AGO</b> (I'll remember to update more in the future), I have made plenty of improvements to Helion, starting with the objects system.\n\n It's a new system that works by taking objects and putting them into a separate acceleration structure, letting them be transformed independently without modifying each other.\n\n The CPU side uses a grid to find objects near the ray, while the GPU works by projecting objects onto the screen and putting them into <b>32×32 tiles</b>. Objects in each tile get sorted by distance, so the renderer can stop checking once it knows the rest cannot beat the current hit.\n\n I also added a distance field to the voxel models. This lets the ray skip through empty space instead of checking every voxel.\n\n The whole system uses the same voxel brick format as the main world, so I can reuse a lot of the existing traversal code.\n\n I also made a completely new <b>editor UI</b>. Instead of using an existing UI framework, I built my own custom component system called <b>HDCS</b> (<i>Helion Design Components System</i>). It is designed specifically around Helion, giving me control over how the editor looks, behaves, and handles its UI components.\n\n The biggest performance work was actually done for a <b>Vega 3 iGPU</b> in an old laptop. I managed to take the engine from around <b>50 FPS average</b> with <b>27 FPS 1% lows</b> to around <b>120 FPS average</b> with <b>90 FPS 1% lows</b>.\n\n A lot of this came from cutting down unnecessary work in the voxel traversal and making the renderer do less work per ray. This was especially important on the Vega 3, where every extra memory access and ray step can hurt pretty badly.\n\n So while Helion is still mainly being developed on my main PC, I have also been using this old laptop as a pretty good <i>torture test</i> for the renderer.",
+    images: ["uploads/7-1.mp4"]
+  },
+  
 ];
 
 const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -377,5 +388,5 @@ for(let i=0;i<30;i++) pts.push({ x:Math.random()*W, y:Math.random()*H, vx:(Math.
   requestAnimationFrame(draw);
 })();
 </script>
-</body>
+  </body>
 </html>
